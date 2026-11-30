@@ -90,4 +90,12 @@ def oldest_student():
     for s in students:
         if s["age"] > oldest["age"]:
             oldest = s
-    return oldest
+    return oldest   
+    
+@app.get("/students/youngest")
+def youngest_student():
+    youngest = students[0]
+    for s in students:
+        if s["age"] < youngest["age"]:
+            youngest = s
+    return youngest
