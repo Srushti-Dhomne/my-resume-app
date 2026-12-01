@@ -99,3 +99,11 @@ def youngest_student():
         if s["age"] < youngest["age"]:
             youngest = s
     return youngest
+
+@app.get("/students/age/{age}")
+def get_students_by_age(age: int):
+    result = []
+    for s in students:
+        if s["age"] == age:
+            result.append(s)
+    return result
