@@ -107,3 +107,11 @@ def get_students_by_age(age: int):
         if s["age"] == age:
             result.append(s)
     return result
+    
+@app.get("/students/older-than/{age}")
+def get_older_than(age: int):
+    result = []
+    for s in students:
+        if s["age"] > age:
+            result.append(s)
+    return result
