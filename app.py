@@ -123,3 +123,11 @@ def get_younger_than(age: int):
         if s["age"] < age:
             result.append(s)
     return result
+
+@app.get("/students/skill/{skill}/count")
+def count_by_skill(skill: str):
+    count = 0
+    for s in students:
+        if skill in s["skills"]:
+            count = count + 1
+    return {"skill": skill, "count": count}
